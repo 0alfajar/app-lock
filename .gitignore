@@ -1,0 +1,16 @@
+# Gradle and Android build output
+.gradle/
+.kotlin/
+build/
+*.apk
+*.aab
+
+# Local SDK, IDE, and signing files
+/local.properties
+.idea/
+*.iml
+*.jks
+*.keystore
+
+# Local planning notes
+/docs/plans/

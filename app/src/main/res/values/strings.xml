@@ -1,0 +1,6 @@
+<resources>
+    <string name="app_name">App Lock</string>
+    <string name="service_desc">App Lock mendeteksi saat aplikasi yang dipilih dibuka dan menampilkan layar kunci. App Lock tidak mengirim data ke internet.</string>
+    <string name="biometrics_unavailable">Biometrik tidak tersedia. Gunakan PIN.</string>
+    <string name="pin_progress">%1$d dari %2$d angka dimasukkan</string>
+</resources>
