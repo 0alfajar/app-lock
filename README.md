@@ -1,19 +1,19 @@
 # App Lock
 
-Pilih aplikasi Android yang ingin dikunci, lalu buka dengan PIN atau biometrik yang tersedia di perangkat. App Lock mengunci kembali aplikasi saat kamu kembali ke layar utama, berpindah aplikasi, atau mematikan layar.
+App Lock adds a PIN or biometric prompt when you open selected apps on Android. Apps lock again when you leave them or turn off the screen. The app runs locally on Android 11 and later.
 
-![Layar kunci, keypad PIN, dan pengaturan App Lock pada Redmi, termasuk tampilan dengan ukuran teks 130 persen](docs/screenshots/redmi.png)
+![App Lock on a Redmi phone, showing the lock screen, PIN keypad, settings, and keypad at 130% text size](docs/screenshots/redmi.png)
 
-## Instal dari kode sumber
+## Build and install
 
-Siapkan [JDK 17](https://adoptium.net/temurin/releases/?version=17) dan [Android SDK](https://developer.android.com/tools) dengan Platform 35, Build Tools 35.0.0, serta Platform Tools (`adb`). Android Studio opsional. Atur `ANDROID_HOME` ke lokasi SDK atau tambahkan `sdk.dir` di `local.properties`.
+You need JDK 17 and the Android SDK with Platform 35, Build Tools 35.0.0, and Platform Tools. Set [`ANDROID_HOME`](https://developer.android.com/tools/variables) to the SDK directory and add its `platform-tools` directory to your `PATH` so you can run `adb`.
 
 ```sh
 git clone https://github.com/0alfajar/app-lock.git
 cd app-lock
 ```
 
-Sambungkan perangkat Android 11 atau lebih baru, aktifkan USB debugging, dan setujui permintaan koneksi di ponsel. Pastikan `adb` tersedia di `PATH`.
+Connect an Android 11 or later device with USB debugging enabled and approve the connection on the device.
 
 **Windows (PowerShell)**
 
@@ -22,41 +22,39 @@ Sambungkan perangkat Android 11 atau lebih baru, aktifkan USB debugging, dan set
 adb install -r .\app\build\outputs\apk\debug\app-debug.apk
 ```
 
-**macOS atau Linux**
+**macOS and Linux**
 
 ```sh
 ./gradlew assembleDebug
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
 
-## Pengaturan awal
+## Set up app locking
 
-1. Buka **App Lock** dan buat PIN 4 angka.
-2. Aktifkan layanan **App Lock** di pengaturan **Aksesibilitas** Android.
-3. Kembali ke App Lock dan aktifkan sakelar untuk setiap aplikasi yang ingin dikunci.
-4. Buka aplikasi yang dipilih, masukkan PIN, lalu kembali ke layar utama. Buka aplikasi itu lagi untuk memastikan layar kunci muncul kembali.
+1. Open **App Lock** and create a four-digit PIN.
+2. Follow the setup prompt to enable the App Lock service in Android's **Accessibility** settings.
+3. Return to App Lock and turn on the switch next to each app you want to lock.
+4. Open a selected app and enter your PIN. Go to the home screen, then reopen the same app to confirm it asks for your PIN again.
 
-### Biometrik
+To try biometric unlock, open App Lock's settings and use the biometric test. Fingerprint and face unlock depend on which methods Android makes available to App Lock. You can also enable automatic biometric prompts. The PIN works without biometrics.
 
-Buka **Pengaturan** di App Lock dan pilih **Coba sidik jari** atau **Coba biometrik**, sesuai opsi yang ditampilkan. Aktifkan permintaan otomatis jika ingin dialog biometrik muncul saat membuka aplikasi yang dikunci. Pengenalan wajah tersedia jika Android menawarkannya kepada aplikasi. Pada perangkat yang mendukungnya, pengaturan **Izinkan biometrik kelas 2** dapat menambah opsi yang tersedia. PIN tetap bisa digunakan.
+## Permissions and local storage
 
-### Jika kunci berhenti bekerja di Redmi
+App Lock uses Android's Accessibility service to detect which app is in the foreground and show the lock screen. The service must stay enabled and connected for app locking to work. App selections and a salted PIN hash are stored on the device. Android handles biometric authentication. App Lock does not request internet access.
 
-Jika App Lock menampilkan **Kunci tidak aktif**, pilih **Sambungkan ulang**, lalu matikan dan aktifkan kembali layanan App Lock di Aksesibilitas. Pada model Xiaomi yang mendukung penguncian aplikasi di latar belakang, buka **Keamanan → Setelan → Tingkatkan kecepatan → Kunci aplikasi** dan aktifkan **App Lock** di sana agar layanan bisa tetap aktif saat menggunakan **Bersihkan semua**.
+## Troubleshooting
 
-## Aksesibilitas dan privasi
+**A selected app opens without a prompt.** Check the service status in App Lock. If the service is disconnected, use the reconnect action, then switch the App Lock service off and back on in Android's Accessibility settings.
 
-Layanan Aksesibilitas memantau pergantian jendela untuk mengetahui aplikasi yang sedang dibuka. App Lock menyimpan pilihan aplikasi dan hash PIN di perangkat, menggunakan dialog biometrik Android, dan tidak meminta izin internet. Penguncian bergantung pada layanan Aksesibilitas yang aktif.
+**App locking stops after clearing recent apps on Xiaomi or Redmi.** On devices that support it, use Xiaomi's background app lock to keep App Lock running when you use **Clear all**. See [Xiaomi's setup instructions](https://www.mi.com/my/support/faq/details/KA-524985/).
 
-## Struktur proyek
+## Project layout
 
-| Lokasi | Isi |
+App Lock is a single Android application module written in Kotlin with native Android APIs.
+
+| Directory | Contents |
 | --- | --- |
-| `app/src/main/java/id/applock/ui/` | Daftar aplikasi, pengaturan, dan layar PIN. |
-| `app/src/main/java/id/applock/core/` | Preferensi, daftar aplikasi terpasang, verifikasi PIN, dan sesi buka kunci. |
-| `app/src/main/java/id/applock/gate/` | Layanan Aksesibilitas, deteksi aplikasi aktif, dan tampilan layar kunci. |
-| `app/src/main/res/` | Tema, teks, ikon, dan konfigurasi layanan. |
-| `docs/screenshots/` | Dokumentasi tampilan di perangkat. |
-| `gradle/wrapper/` | Versi Gradle dan konfigurasi wrapper. |
-
-Kode aplikasi ditulis dalam Kotlin dan menggunakan API bawaan Android.
+| [`ui`](app/src/main/java/id/applock/ui/) | App selection, settings, and PIN screens. |
+| [`core`](app/src/main/java/id/applock/core/) | Preferences, PIN verification, biometrics, and unlock sessions. |
+| [`gate`](app/src/main/java/id/applock/gate/) | Accessibility service and lock screen presentation. |
+| [`res`](app/src/main/res/) | Themes, strings, icons, and service configuration. |
