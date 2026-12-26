@@ -1,10 +1,22 @@
-# App Lock
+<p align="center">
+  <img src="docs/app-lock-logo.svg" alt="App Lock logo" width="96" height="96">
+</p>
 
-App Lock adds a PIN or biometric prompt when you open selected apps on Android. Apps lock again when you leave them or turn off the screen. The app runs locally on Android 11 and later.
+<h1 align="center">App Lock</h1>
 
-![App Lock on a Redmi phone, showing the lock screen, PIN keypad, settings, and keypad at 130% text size](docs/screenshots/redmi.png)
+<p align="center">Lock selected apps on Android with a PIN or biometrics.</p>
 
-## Build and install
+<p align="center">
+  <a href="#installation">Installation</a> ·
+  <a href="#usage">Usage</a> ·
+  <a href="#troubleshooting">Troubleshooting</a>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/redmi.png" alt="App Lock on a Redmi phone, showing the lock screen, PIN keypad, settings, and keypad at 130% text size">
+</p>
+
+## Installation
 
 You need JDK 17 and the Android SDK with Platform 35, Build Tools 35.0.0, and Platform Tools. Set [`ANDROID_HOME`](https://developer.android.com/tools/variables) to the SDK directory and add its `platform-tools` directory to your `PATH` so you can run `adb`.
 
@@ -29,7 +41,9 @@ adb install -r .\app\build\outputs\apk\debug\app-debug.apk
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
 
-## Set up app locking
+## Usage
+
+App Lock runs locally on Android 11 and later. Selected apps lock again when you leave them or turn off the screen.
 
 1. Open **App Lock** and create a four-digit PIN.
 2. Follow the setup prompt to enable the App Lock service in Android's **Accessibility** settings.
